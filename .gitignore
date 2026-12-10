@@ -1,0 +1,8 @@
+backend/.venv/
+backend/cyberguard.db
+backend/evidence_store/
+__pycache__/
+frontend/node_modules/
+frontend/dist/
+# raw logs are large; re-extract from the .tar.gz archives
+backend/datasets/raw/*/*.log

@@ -1,0 +1,1453 @@
+{
+  "format": "jnnce-sepm-diagram-backup",
+  "version": 1,
+  "project": {
+    "id": "aimlbatch04cyberguard",
+    "title": "An Evidence-Driven Autonomous Cybersecurity Investigation and Digital Forensics Framework",
+    "batch": "AIML Batch-04",
+    "members": "Amogha V Raikar — 4JN24AI005\nKushal K Chavan — 4JN24AI022\nNandan D — 4JN24AI034\nPannaga H N — 4JN24AI036",
+    "source": {
+      "version": 2,
+      "topic": "An Evidence-Driven Autonomous Cybersecurity Investigation and Digital Forensics Framework",
+      "year": "2026-27",
+      "members": [
+        {
+          "name": "Amogha V Raikar",
+          "usn": "4JN24AI005"
+        },
+        {
+          "name": "Kushal K Chavan",
+          "usn": "4JN24AI022"
+        },
+        {
+          "name": "Nandan D",
+          "usn": "4JN24AI034"
+        },
+        {
+          "name": "Pannaga H N",
+          "usn": "4JN24AI036"
+        }
+      ],
+      "sections": {
+        "groundwork": {
+          "rows": [
+            [
+              "ST-01",
+              "Security analyst",
+              "Stop reading logs by hand and catch suspicious activity sooner",
+              "CSV/log upload, anomaly detection, rule-based checks, event correlation, timelines",
+              "Live packet capture and real-time monitoring"
+            ],
+            [
+              "ST-02",
+              "Digital forensics investigator",
+              "Evidence must stay unchanged and the attack sequence must be reconstructable",
+              "Evidence vault, SHA-256 hashing and verification, timelines",
+              "Legal admissibility certification"
+            ],
+            [
+              "ST-03",
+              "IT / security manager",
+              "Clear reports and recommendations, with fewer false alerts",
+              "AI-assisted reports, recommendations, PDF export",
+              "Automated blocking or remediation; benchmark and synthetic data only"
+            ],
+            [
+              "ST-04",
+              "System administrator",
+              "Upload logs, manage users and permissions",
+              "Authentication and role-based access, log ingestion",
+              "No enterprise SSO or directory integration; full user management screens; local single-instance deployment"
+            ],
+            [
+              "ST-05",
+              "Affected user / organisation (employee, bank customer, patient)",
+              "Accounts and records protected from unauthorised access",
+              "Detecting unusual logins, failed attempts and abnormal access",
+              "Notifying or protecting end users directly"
+            ]
+          ],
+          "reflection": "",
+          "checks": [
+            true,
+            true
+          ]
+        },
+        "requirements": {
+          "rows": [
+            [
+              "FR-01",
+              "Functional",
+              "The system shall let users log in with role-based access (admin, analyst, investigator).",
+              "Must",
+              "ST-04",
+              "Document review of our project deck, slides 2 and 4, 13 Nov 2026",
+              "A user can only open the pages allowed for their role; a wrong password is rejected."
+            ],
+            [
+              "FR-02",
+              "Functional",
+              "The system shall accept CSV/log uploads and validate the format before storing them.",
+              "Must",
+              "ST-01",
+              "Document review of project deck, slide 6 (log ingestion milestone), 13 Nov 2026",
+              "A valid file is stored; a file with missing required columns is rejected with an error message."
+            ],
+            [
+              "FR-03",
+              "Functional",
+              "The system shall flag suspicious activity (5 or more failed logins followed by a success, or an Isolation Forest anomaly above a set threshold) using rule-based checks and Isolation Forest.",
+              "Must",
+              "ST-01",
+              "Document review of project deck, slides 2 and 3, 13 Nov 2026",
+              "A test log with 5 or more failed logins followed by a success is flagged as suspicious."
+            ],
+            [
+              "FR-04",
+              "Functional",
+              "The system shall correlate related events and build a chronological incident timeline.",
+              "Must",
+              "ST-02",
+              "Document review of project deck, slides 3 and 5, 13 Nov 2026",
+              "Events from a test incident appear in time order and linked by user or IP."
+            ],
+            [
+              "FR-05",
+              "Functional",
+              "The system shall generate a SHA-256 hash for each evidence file when it is stored.",
+              "Must",
+              "ST-02",
+              "Document review of project deck, slides 3 and 4, 13 Nov 2026",
+              "Each stored file has a 64-character hash recorded with its metadata."
+            ],
+            [
+              "FR-06",
+              "Functional",
+              "The system shall verify evidence integrity and report whether the hash still matches.",
+              "Must",
+              "ST-02",
+              "Document review of project deck, slide 3, 13 Nov 2026",
+              "Changing one byte of a stored file makes verification show a mismatch."
+            ],
+            [
+              "FR-07",
+              "Functional",
+              "The system shall generate an investigation report with recommendations as a downloadable PDF.",
+              "Should",
+              "ST-03",
+              "Document review of project deck, slides 3 and 5, 13 Nov 2026",
+              "The PDF downloads and contains the timeline, flagged events and recommendations."
+            ],
+            [
+              "FR-08",
+              "Functional",
+              "The system shall let users ask questions about an incident and answer from stored evidence.",
+              "Could",
+              "ST-03",
+              "Assumption: AI assistant shown in our architecture slide, not yet confirmed with a user",
+              "The assistant's answer cites an event or file from the uploaded evidence."
+            ],
+            [
+              "NFR-01",
+              "Non-functional",
+              "The system shall show analysis results for a 10,000-record log file within 30 seconds.",
+              "Should",
+              "ST-01",
+              "Assumption: target set by our team, to be checked against test runs",
+              "Timed on the test environment, 3 runs all finish within 30 seconds."
+            ],
+            [
+              "NFR-02",
+              "Non-functional",
+              "Anomaly detection shall be evaluated using accuracy, precision, recall, F1-score and false positive rate.",
+              "Must",
+              "ST-03",
+              "Document review of project deck, slide 7, 13 Nov 2026",
+              "All five metrics are measured on the test datasets and listed in the report."
+            ],
+            [
+              "NFR-03",
+              "Non-functional",
+              "Only authenticated users shall be able to access logs, evidence and reports.",
+              "Must",
+              "ST-04",
+              "Document review of project deck, slides 4 and 5, 13 Nov 2026",
+              "Opening a report link without logging in redirects to the login page."
+            ]
+          ],
+          "reflection": "",
+          "checks": [
+            true,
+            true,
+            true
+          ]
+        },
+        "usecases": {
+          "rows": [
+            [
+              "UC-01",
+              "ST-01",
+              "Load a security log file so it can be analysed.",
+              "The analyst is logged in and has a CSV/log file.",
+              "1) Analyst opens the upload page. 2) Analyst selects the file and submits it. 3) System checks the format and required columns. 4) System normalises and stores the records. 5) System shows a success message with the record count.",
+              "If required columns are missing or the file type is wrong, the system rejects the file, shows an error message and stores nothing.",
+              "The validated log records are stored and ready for analysis.",
+              "FR-02, NFR-03"
+            ],
+            [
+              "UC-02",
+              "ST-01",
+              "Find suspicious activity such as repeated failed logins followed by a success.",
+              "A log file has been uploaded and stored (UC-01).",
+              "1) Analyst selects the stored log and starts analysis. 2) System applies rule-based checks and the Isolation Forest model. 3) System flags events such as 5 or more failed logins followed by a success. 4) System correlates related events by user or IP. 5) System displays flagged events and the incident timeline.",
+              "If no suspicious activity is found, the system reports “no anomalies detected”. If the log is empty or unreadable, the system shows an error and asks for a new upload.",
+              "Flagged events and a chronological timeline are saved for the investigation.",
+              "FR-03, FR-04, NFR-01, NFR-02"
+            ],
+            [
+              "UC-03",
+              "ST-02",
+              "Confirm that stored evidence has not been changed.",
+              "Evidence files are stored in the vault, each with a SHA-256 hash recorded at storage time (FR-05).",
+              "1) Investigator opens the evidence vault. 2) Investigator selects a file and chooses Verify. 3) System recalculates the SHA-256 hash. 4) System compares it with the stored hash. 5) System shows “Match: integrity confirmed”.",
+              "If the hashes differ, the system shows “Mismatch: evidence may be altered” and records the failed check. If the file is missing, the system reports an error.",
+              "The verification result and time are recorded with the evidence metadata.",
+              "FR-05, FR-06"
+            ],
+            [
+              "UC-04",
+              "ST-03",
+              "Get a clear report with recommendations for an incident.",
+              "Analysis is complete and evidence integrity has been checked.",
+              "1) Manager opens the incident. 2) Manager selects Generate report. 3) System compiles the timeline, flagged events and recommendations. 4) System creates the PDF. 5) Manager downloads the PDF.",
+              "If the incident has no analysis results, the system asks the manager to run the analysis first. If PDF generation fails, the system shows an error and allows a retry.",
+              "A PDF report is available to download for that incident.",
+              "FR-04, FR-07"
+            ],
+            [
+              "UC-05",
+              "ST-04",
+              "Sign in and see only the pages allowed for their role.",
+              "The administrator has an account",
+              "1) Administrator enters credentials. 2) System authenticates and loads the role. 3) System shows only the pages allowed for that role.",
+              "A wrong password is rejected with a message; access to a restricted page without login redirects to the login page.",
+              "The user has an active session limited to their role.",
+              "FR-01, NFR-03"
+            ]
+          ],
+          "reflection": "",
+          "checks": [
+            true,
+            true,
+            true
+          ]
+        },
+        "validation": {
+          "rows": [
+            [
+              "FR-03, FR-04, FR-07",
+              "UC-02",
+              "Clarity",
+              "“Suspicious activity” in FR-03 isn't defined. Only the acceptance test (5 or more failed logins then a success) gives it a meaning.",
+              "Reword FR-03 so suspicious means 5 or more failed logins followed by a success, or an Isolation Forest anomaly score above a chosen threshold.",
+              "Team self-review of Activity 2 table, 13 Nov 2026",
+              "Passed"
+            ],
+            [
+              "FR-01, FR-02, FR-05, FR-06",
+              "UC-05",
+              "Completeness",
+              "ST-04 needs to “manage users and permissions”, but FR-01 only covers login. UC-05's goal says “manage users” while its steps don't.",
+              "Change UC-05's goal to sign-in with role-based access only. Treat full user management as a later Could, outside this iteration.",
+              "Team comparison of ST-04 need against FR-01 and UC-05, 13 Nov 2026",
+              "Passed"
+            ],
+            [
+              "FR-03, FR-04, NFR-03",
+              "UC-02",
+              "Consistency",
+              "The project objective speaks of an “automated monitoring framework”, but ST-01 puts real-time monitoring out of scope.",
+              "State that “monitoring” means automated analysis of uploaded logs, not live monitoring. Real-time monitoring stays out of scope.",
+              "Team cross-check of deck slide 3 against the Activity 1 table, 13 Nov 2026",
+              "Passed"
+            ],
+            [
+              "FR-08, NFR-01",
+              "UC-02",
+              "Feasibility",
+              "FR-08 (AI question answering) and the NFR-01 time target both rest on assumptions, not confirmed user input. FR-08 depends on the AI work in week 7 of the 8-week plan.",
+              "Keep FR-08 as Could so it can be dropped if time runs out. Keep NFR-01 as a provisional target and re-check it against real test runs in week 8.",
+              "Team check against the milestone plan (deck slide 6), 13 Nov 2026",
+              "Pending"
+            ],
+            [
+              "FR-05, FR-06, NFR-02",
+              "UC-03",
+              "Testability",
+              "NFR-02 only says the metrics will be measured. It sets no pass level, so it can't fail a test. FR-05 and FR-06 are testable.",
+              "Add a target once baseline results exist, for example a false positive rate limit agreed with the guide. Until then NFR-02 is measure-and-report only.",
+              "Team review of acceptance criteria, 13 Nov 2026",
+              "Pending"
+            ]
+          ],
+          "reflection": "",
+          "checks": [
+            true,
+            true,
+            true
+          ]
+        }
+      },
+      "kind": "Requirements report (team report generated 13/11/2026)"
+    },
+    "actors": [
+      {
+        "id": "ST-01",
+        "name": "Security analyst"
+      },
+      {
+        "id": "ST-02",
+        "name": "Digital forensics investigator"
+      },
+      {
+        "id": "ST-03",
+        "name": "IT / security manager"
+      },
+      {
+        "id": "ST-04",
+        "name": "System administrator"
+      },
+      {
+        "id": "ST-05",
+        "name": "Affected user / organisation (employee, bank customer, patient)"
+      }
+    ],
+    "usecases": [
+      {
+        "id": "UC-01",
+        "name": "Load a security log file so it can be analysed.",
+        "actors": [
+          "ST-01",
+          "ST-04"
+        ],
+        "refs": "FR-02, NFR-03"
+      },
+      {
+        "id": "UC-02",
+        "name": "Find suspicious activity such as repeated failed logins followed by a success.",
+        "actors": [
+          "ST-01",
+          "ST-02"
+        ],
+        "refs": "FR-03, FR-04, NFR-01, NFR-02"
+      },
+      {
+        "id": "UC-03",
+        "name": "Confirm that stored evidence has not been changed.",
+        "actors": [
+          "ST-02"
+        ],
+        "refs": "FR-05, FR-06"
+      },
+      {
+        "id": "UC-04",
+        "name": "Get a clear report with recommendations for an incident.",
+        "actors": [
+          "ST-03",
+          "ST-02"
+        ],
+        "refs": "FR-04, FR-07"
+      },
+      {
+        "id": "UC-05",
+        "name": "Sign in and see only the pages allowed for their role.",
+        "actors": [
+          "ST-01",
+          "ST-02",
+          "ST-03",
+          "ST-04"
+        ],
+        "refs": "FR-01, NFR-03"
+      },
+      {
+        "id": "UC-06",
+        "name": "Ask questions about an incident and get answers from stored evidence.",
+        "actors": [
+          "ST-03",
+          "ST-02"
+        ],
+        "refs": "FR-08"
+      }
+    ],
+    "sequences": {
+      "UC-01": {
+        "participants": [
+          {
+            "id": "P-1",
+            "name": "Security analyst"
+          },
+          {
+            "id": "P-2",
+            "name": "React UI (Log Ingestion)"
+          },
+          {
+            "id": "P-3",
+            "name": "FastAPI backend"
+          },
+          {
+            "id": "P-4",
+            "name": "Parser & detection engine"
+          },
+          {
+            "id": "P-5",
+            "name": "SQLite database"
+          }
+        ],
+        "messages": [
+          {
+            "from": "P-1",
+            "to": "P-2",
+            "label": "Select CSV/log file and source type, click Parse & Ingest",
+            "kind": "call"
+          },
+          {
+            "from": "P-2",
+            "to": "P-3",
+            "label": "POST /api/logs/upload (file, token)",
+            "kind": "call"
+          },
+          {
+            "from": "P-3",
+            "to": "P-3",
+            "label": "Check token and role (admin / analyst)",
+            "kind": "call"
+          },
+          {
+            "from": "P-3",
+            "to": "P-5",
+            "label": "Look up file SHA-256 (duplicate check)",
+            "kind": "call"
+          },
+          {
+            "from": "P-5",
+            "to": "P-3",
+            "label": "Not ingested before",
+            "kind": "return"
+          },
+          {
+            "from": "P-3",
+            "to": "P-4",
+            "label": "parse_csv(): check required columns, normalise rows",
+            "kind": "call"
+          },
+          {
+            "from": "P-4",
+            "to": "P-3",
+            "label": "Valid rows + skipped-row list",
+            "kind": "return"
+          },
+          {
+            "from": "P-3",
+            "to": "P-4",
+            "label": "analyze(): rules R-01, R-02 + anomaly score",
+            "kind": "call"
+          },
+          {
+            "from": "P-4",
+            "to": "P-3",
+            "label": "Flags, scores and incidents",
+            "kind": "return"
+          },
+          {
+            "from": "P-3",
+            "to": "P-5",
+            "label": "INSERT log_files and security_events",
+            "kind": "call"
+          },
+          {
+            "from": "P-5",
+            "to": "P-3",
+            "label": "Stored",
+            "kind": "return"
+          },
+          {
+            "from": "P-3",
+            "to": "P-2",
+            "label": "200 OK: record count, flagged count",
+            "kind": "return"
+          },
+          {
+            "from": "P-2",
+            "to": "P-1",
+            "label": "Show success message with record count",
+            "kind": "return"
+          },
+          {
+            "from": "P-3",
+            "to": "P-2",
+            "label": "[columns missing] 422 error, nothing stored",
+            "kind": "return"
+          },
+          {
+            "from": "P-2",
+            "to": "P-1",
+            "label": "[columns missing] Show validation error",
+            "kind": "return"
+          }
+        ]
+      },
+      "UC-02": {
+        "participants": [
+          {
+            "id": "P-1",
+            "name": "Security analyst"
+          },
+          {
+            "id": "P-2",
+            "name": "React UI (Threat Detection)"
+          },
+          {
+            "id": "P-3",
+            "name": "FastAPI backend"
+          },
+          {
+            "id": "P-4",
+            "name": "Correlation engine"
+          },
+          {
+            "id": "P-5",
+            "name": "SQLite database"
+          }
+        ],
+        "messages": [
+          {
+            "from": "P-1",
+            "to": "P-2",
+            "label": "Open Threat Detection, filter flagged events",
+            "kind": "call"
+          },
+          {
+            "from": "P-2",
+            "to": "P-3",
+            "label": "GET /api/events?anomalous_only=true",
+            "kind": "call"
+          },
+          {
+            "from": "P-3",
+            "to": "P-5",
+            "label": "SELECT flagged events (R-01, R-02, Isolation Forest)",
+            "kind": "call"
+          },
+          {
+            "from": "P-5",
+            "to": "P-3",
+            "label": "Events with scores and detection reasons",
+            "kind": "return"
+          },
+          {
+            "from": "P-3",
+            "to": "P-2",
+            "label": "Event list + counts per rule",
+            "kind": "return"
+          },
+          {
+            "from": "P-2",
+            "to": "P-1",
+            "label": "Show flagged events table",
+            "kind": "return"
+          },
+          {
+            "from": "P-1",
+            "to": "P-2",
+            "label": "Select a suspicious IP or username",
+            "kind": "call"
+          },
+          {
+            "from": "P-2",
+            "to": "P-3",
+            "label": "GET /api/timeline?entity=IP/user",
+            "kind": "call"
+          },
+          {
+            "from": "P-3",
+            "to": "P-4",
+            "label": "correlate(entity) by IP and user",
+            "kind": "call"
+          },
+          {
+            "from": "P-4",
+            "to": "P-5",
+            "label": "SELECT events by IP/user ORDER BY timestamp",
+            "kind": "call"
+          },
+          {
+            "from": "P-5",
+            "to": "P-4",
+            "label": "Matching events",
+            "kind": "return"
+          },
+          {
+            "from": "P-4",
+            "to": "P-3",
+            "label": "Chronological events + linked users/IPs",
+            "kind": "return"
+          },
+          {
+            "from": "P-3",
+            "to": "P-2",
+            "label": "Timeline data",
+            "kind": "return"
+          },
+          {
+            "from": "P-2",
+            "to": "P-1",
+            "label": "Show incident timeline",
+            "kind": "return"
+          },
+          {
+            "from": "P-2",
+            "to": "P-1",
+            "label": "[nothing flagged] Show “No anomalies detected”",
+            "kind": "return"
+          }
+        ]
+      },
+      "UC-03": {
+        "participants": [
+          {
+            "id": "P-1",
+            "name": "Forensics investigator"
+          },
+          {
+            "id": "P-2",
+            "name": "React UI (Evidence Vault)"
+          },
+          {
+            "id": "P-3",
+            "name": "FastAPI backend"
+          },
+          {
+            "id": "P-4",
+            "name": "Evidence store + hashlib"
+          },
+          {
+            "id": "P-5",
+            "name": "SQLite database"
+          }
+        ],
+        "messages": [
+          {
+            "from": "P-1",
+            "to": "P-2",
+            "label": "Open Evidence Vault",
+            "kind": "call"
+          },
+          {
+            "from": "P-2",
+            "to": "P-3",
+            "label": "GET /api/evidence",
+            "kind": "call"
+          },
+          {
+            "from": "P-3",
+            "to": "P-5",
+            "label": "SELECT evidence_vault",
+            "kind": "call"
+          },
+          {
+            "from": "P-5",
+            "to": "P-3",
+            "label": "Items with stored SHA-256 hashes",
+            "kind": "return"
+          },
+          {
+            "from": "P-3",
+            "to": "P-2",
+            "label": "Evidence list",
+            "kind": "return"
+          },
+          {
+            "from": "P-1",
+            "to": "P-2",
+            "label": "Click Verify Integrity on an item",
+            "kind": "call"
+          },
+          {
+            "from": "P-2",
+            "to": "P-3",
+            "label": "POST /api/evidence/{id}/verify",
+            "kind": "call"
+          },
+          {
+            "from": "P-3",
+            "to": "P-4",
+            "label": "Read file and compute hashlib.sha256",
+            "kind": "call"
+          },
+          {
+            "from": "P-4",
+            "to": "P-3",
+            "label": "Recomputed 64-character hash",
+            "kind": "return"
+          },
+          {
+            "from": "P-3",
+            "to": "P-3",
+            "label": "Compare with stored hash",
+            "kind": "call"
+          },
+          {
+            "from": "P-3",
+            "to": "P-5",
+            "label": "UPDATE integrity_status, last_verified_at",
+            "kind": "call"
+          },
+          {
+            "from": "P-3",
+            "to": "P-2",
+            "label": "[match] Match: Integrity Confirmed",
+            "kind": "return"
+          },
+          {
+            "from": "P-2",
+            "to": "P-1",
+            "label": "[match] Show green result with both hashes",
+            "kind": "return"
+          },
+          {
+            "from": "P-3",
+            "to": "P-2",
+            "label": "[mismatch] Mismatch: Evidence May Be Altered (TAMPERED)",
+            "kind": "return"
+          },
+          {
+            "from": "P-2",
+            "to": "P-1",
+            "label": "[mismatch] Show red result, changed characters highlighted",
+            "kind": "return"
+          }
+        ]
+      },
+      "UC-04": {
+        "participants": [
+          {
+            "id": "P-1",
+            "name": "IT / security manager"
+          },
+          {
+            "id": "P-2",
+            "name": "React UI (Reports)"
+          },
+          {
+            "id": "P-3",
+            "name": "FastAPI backend"
+          },
+          {
+            "id": "P-4",
+            "name": "SQLite database"
+          },
+          {
+            "id": "P-5",
+            "name": "PDF generator (jsPDF)"
+          }
+        ],
+        "messages": [
+          {
+            "from": "P-1",
+            "to": "P-2",
+            "label": "Open Investigation Reports, select an incident",
+            "kind": "call"
+          },
+          {
+            "from": "P-2",
+            "to": "P-3",
+            "label": "GET /api/investigations/{id}/report",
+            "kind": "call"
+          },
+          {
+            "from": "P-3",
+            "to": "P-3",
+            "label": "Check role (admin / manager)",
+            "kind": "call"
+          },
+          {
+            "from": "P-3",
+            "to": "P-4",
+            "label": "SELECT investigation, correlated events, cited evidence",
+            "kind": "call"
+          },
+          {
+            "from": "P-4",
+            "to": "P-3",
+            "label": "Summary, timeline, evidence hashes",
+            "kind": "return"
+          },
+          {
+            "from": "P-3",
+            "to": "P-2",
+            "label": "Report data + recommendations",
+            "kind": "return"
+          },
+          {
+            "from": "P-2",
+            "to": "P-1",
+            "label": "Show report preview",
+            "kind": "return"
+          },
+          {
+            "from": "P-1",
+            "to": "P-2",
+            "label": "Click Export Investigation Report (PDF)",
+            "kind": "call"
+          },
+          {
+            "from": "P-2",
+            "to": "P-5",
+            "label": "Build PDF: summary, timeline, flagged events, evidence, recommendations",
+            "kind": "call"
+          },
+          {
+            "from": "P-5",
+            "to": "P-2",
+            "label": "PDF file",
+            "kind": "return"
+          },
+          {
+            "from": "P-2",
+            "to": "P-1",
+            "label": "Download INV-xxxx investigation report PDF",
+            "kind": "return"
+          },
+          {
+            "from": "P-2",
+            "to": "P-1",
+            "label": "[no analysis results] Ask to run the analysis first",
+            "kind": "return"
+          }
+        ]
+      },
+      "UC-05": {
+        "participants": [
+          {
+            "id": "P-1",
+            "name": "User (analyst / investigator / manager / admin)"
+          },
+          {
+            "id": "P-2",
+            "name": "React UI (Login)"
+          },
+          {
+            "id": "P-3",
+            "name": "FastAPI backend"
+          },
+          {
+            "id": "P-4",
+            "name": "SQLite database"
+          }
+        ],
+        "messages": [
+          {
+            "from": "P-1",
+            "to": "P-2",
+            "label": "Enter username and password",
+            "kind": "call"
+          },
+          {
+            "from": "P-2",
+            "to": "P-3",
+            "label": "POST /api/auth/login",
+            "kind": "call"
+          },
+          {
+            "from": "P-3",
+            "to": "P-4",
+            "label": "SELECT user by username",
+            "kind": "call"
+          },
+          {
+            "from": "P-4",
+            "to": "P-3",
+            "label": "User record (password hash, role)",
+            "kind": "return"
+          },
+          {
+            "from": "P-3",
+            "to": "P-3",
+            "label": "Verify PBKDF2 hash, sign token with role",
+            "kind": "call"
+          },
+          {
+            "from": "P-3",
+            "to": "P-2",
+            "label": "Token + role",
+            "kind": "return"
+          },
+          {
+            "from": "P-2",
+            "to": "P-2",
+            "label": "Build menu from role (RBAC)",
+            "kind": "call"
+          },
+          {
+            "from": "P-2",
+            "to": "P-1",
+            "label": "Show dashboard with permitted modules only",
+            "kind": "return"
+          },
+          {
+            "from": "P-1",
+            "to": "P-2",
+            "label": "Open a page outside the role",
+            "kind": "call"
+          },
+          {
+            "from": "P-2",
+            "to": "P-1",
+            "label": "[not permitted] 403 Access Denied",
+            "kind": "return"
+          },
+          {
+            "from": "P-3",
+            "to": "P-2",
+            "label": "[wrong password] 401 Invalid username or password",
+            "kind": "return"
+          },
+          {
+            "from": "P-2",
+            "to": "P-1",
+            "label": "[wrong password] Show error, stay on login page",
+            "kind": "return"
+          }
+        ]
+      },
+      "UC-06": {
+        "participants": [
+          {
+            "id": "P-1",
+            "name": "IT / security manager"
+          },
+          {
+            "id": "P-2",
+            "name": "React UI (AI Assistant)"
+          },
+          {
+            "id": "P-3",
+            "name": "FastAPI backend"
+          },
+          {
+            "id": "P-4",
+            "name": "RAG assistant"
+          },
+          {
+            "id": "P-5",
+            "name": "SQLite database"
+          }
+        ],
+        "messages": [
+          {
+            "from": "P-1",
+            "to": "P-2",
+            "label": "Ask “Summarise the brute-force attack”",
+            "kind": "call"
+          },
+          {
+            "from": "P-2",
+            "to": "P-3",
+            "label": "POST /api/assistant/chat",
+            "kind": "call"
+          },
+          {
+            "from": "P-3",
+            "to": "P-4",
+            "label": "answer(question)",
+            "kind": "call"
+          },
+          {
+            "from": "P-4",
+            "to": "P-5",
+            "label": "Retrieve related events, evidence and investigation",
+            "kind": "call"
+          },
+          {
+            "from": "P-5",
+            "to": "P-4",
+            "label": "Retrieved context",
+            "kind": "return"
+          },
+          {
+            "from": "P-4",
+            "to": "P-4",
+            "label": "Generate grounded answer (template now, Gemini later)",
+            "kind": "call"
+          },
+          {
+            "from": "P-4",
+            "to": "P-3",
+            "label": "Answer + citations (log IDs, evidence codes)",
+            "kind": "return"
+          },
+          {
+            "from": "P-3",
+            "to": "P-2",
+            "label": "Response",
+            "kind": "return"
+          },
+          {
+            "from": "P-2",
+            "to": "P-1",
+            "label": "Show answer with citation chips",
+            "kind": "return"
+          },
+          {
+            "from": "P-4",
+            "to": "P-3",
+            "label": "[no relevant data] Say the logs do not contain the answer",
+            "kind": "return"
+          }
+        ]
+      }
+    },
+    "activity": {
+      "nodes": [
+        {
+          "id": "N-1",
+          "type": "start",
+          "label": "Start"
+        },
+        {
+          "id": "N-2",
+          "type": "action",
+          "label": "User signs in"
+        },
+        {
+          "id": "N-3",
+          "type": "decision",
+          "label": "Credentials valid?"
+        },
+        {
+          "id": "N-4",
+          "type": "action",
+          "label": "Show “Invalid username or password” (user may retry)"
+        },
+        {
+          "id": "N-5",
+          "type": "end",
+          "label": "End: access denied"
+        },
+        {
+          "id": "N-6",
+          "type": "action",
+          "label": "Show role-based dashboard"
+        },
+        {
+          "id": "N-7",
+          "type": "action",
+          "label": "Analyst uploads CSV/log file"
+        },
+        {
+          "id": "N-8",
+          "type": "decision",
+          "label": "Required columns present?"
+        },
+        {
+          "id": "N-9",
+          "type": "action",
+          "label": "Reject file, show missing-column error"
+        },
+        {
+          "id": "N-10",
+          "type": "end",
+          "label": "End: file rejected"
+        },
+        {
+          "id": "N-11",
+          "type": "action",
+          "label": "Parse, normalise and store events"
+        },
+        {
+          "id": "N-12",
+          "type": "action",
+          "label": "Apply R-01, R-02 and anomaly scoring"
+        },
+        {
+          "id": "N-13",
+          "type": "decision",
+          "label": "Suspicious activity found?"
+        },
+        {
+          "id": "N-14",
+          "type": "action",
+          "label": "Report “No anomalies detected”"
+        },
+        {
+          "id": "N-15",
+          "type": "end",
+          "label": "End: no incident"
+        },
+        {
+          "id": "N-16",
+          "type": "action",
+          "label": "Build correlated incident timeline"
+        },
+        {
+          "id": "N-17",
+          "type": "action",
+          "label": "Investigator verifies evidence SHA-256"
+        },
+        {
+          "id": "N-18",
+          "type": "decision",
+          "label": "Hash matches stored value?"
+        },
+        {
+          "id": "N-19",
+          "type": "action",
+          "label": "Mark TAMPERED, alert “evidence may be altered”"
+        },
+        {
+          "id": "N-20",
+          "type": "action",
+          "label": "Mark evidence VERIFIED"
+        },
+        {
+          "id": "N-21",
+          "type": "action",
+          "label": "Manager generates PDF report with recommendations"
+        },
+        {
+          "id": "N-22",
+          "type": "end",
+          "label": "End: report delivered"
+        }
+      ],
+      "edges": [
+        {
+          "from": "N-1",
+          "to": "N-2",
+          "label": ""
+        },
+        {
+          "from": "N-2",
+          "to": "N-3",
+          "label": ""
+        },
+        {
+          "from": "N-3",
+          "to": "N-4",
+          "label": "[invalid]"
+        },
+        {
+          "from": "N-4",
+          "to": "N-5",
+          "label": ""
+        },
+        {
+          "from": "N-3",
+          "to": "N-6",
+          "label": "[valid]"
+        },
+        {
+          "from": "N-6",
+          "to": "N-7",
+          "label": ""
+        },
+        {
+          "from": "N-7",
+          "to": "N-8",
+          "label": ""
+        },
+        {
+          "from": "N-8",
+          "to": "N-9",
+          "label": "[no]"
+        },
+        {
+          "from": "N-9",
+          "to": "N-10",
+          "label": ""
+        },
+        {
+          "from": "N-8",
+          "to": "N-11",
+          "label": "[yes]"
+        },
+        {
+          "from": "N-11",
+          "to": "N-12",
+          "label": ""
+        },
+        {
+          "from": "N-12",
+          "to": "N-13",
+          "label": ""
+        },
+        {
+          "from": "N-13",
+          "to": "N-14",
+          "label": "[no]"
+        },
+        {
+          "from": "N-14",
+          "to": "N-15",
+          "label": ""
+        },
+        {
+          "from": "N-13",
+          "to": "N-16",
+          "label": "[yes]"
+        },
+        {
+          "from": "N-16",
+          "to": "N-17",
+          "label": ""
+        },
+        {
+          "from": "N-17",
+          "to": "N-18",
+          "label": ""
+        },
+        {
+          "from": "N-18",
+          "to": "N-19",
+          "label": "[mismatch]"
+        },
+        {
+          "from": "N-19",
+          "to": "N-21",
+          "label": "Record in report"
+        },
+        {
+          "from": "N-18",
+          "to": "N-20",
+          "label": "[match]"
+        },
+        {
+          "from": "N-20",
+          "to": "N-21",
+          "label": ""
+        },
+        {
+          "from": "N-21",
+          "to": "N-22",
+          "label": ""
+        }
+      ]
+    },
+    "er": {
+      "entities": [],
+      "relations": []
+    },
+    "notes": {
+      "usecase": "D1. UC-06 was added so that FR-08 (AI question answering) is covered by a use case; previously no use case traced to FR-08. It stays a \"Could\" requirement and can be dropped if the AI work in week 7 runs late.\nD2. UC-05 covers sign-in with role-based access only. Full user management for ST-04 is treated as a later \"Could\" (agreed in the requirements validation, 13 Nov 2026).\nD3. ST-05 (affected user / organisation) is a beneficiary, not a user of the system. They never log in, so they have no association line; notifying or protecting end users directly is out of scope.\nD4. Only ST-01 and ST-04 upload logs (UC-01). The investigator (ST-02) reviews detections and the timeline (UC-02) but does not ingest data.\nD5. UC-02 uses UC-01's stored data (precondition), and UC-04 uses UC-02's results and UC-03's integrity check. These are shown as preconditions rather than <<include>> links to keep the diagram readable.\nUnresolved: (a) Should ST-02 also export PDF reports (UC-04), or only view them? (b) Confirm the NFR-01 target (10,000 records within 30 s) with real test runs in week 8.",
+      "sequence": "One scenario per use case (UC-01 to UC-06), drawn from the implemented React + FastAPI + SQLite prototype.\nSolid arrows are calls/requests; dashed arrows are returns/responses. Self-messages show internal steps (role check, hash comparison).\nError paths are shown as labelled return messages, e.g. [columns missing], [mismatch], [wrong password], because this editor does not draw UML alt frames.\nDetection (rules R-01: 5+ failed logins in 30 min then success; R-02: 20+ failures from one IP in 10 min; Isolation Forest score) runs during ingestion in UC-01 and is read back in UC-02.\nUnresolved: the Isolation Forest is currently a deterministic stand-in; the trained model replaces it in week 5 without changing these message flows.",
+      "activity": "End-to-end investigation workflow covering UC-05, UC-01, UC-02, UC-03 and UC-04 in order.\nEvery decision has labelled branches: [valid]/[invalid], [yes]/[no], [match]/[mismatch]. Each failure branch ends in its own End node (access denied, file rejected, no incident); the user can start again, e.g. retry login or upload a corrected file.\nA tampered evidence item does not stop the investigation; it is recorded in the report so the manager sees the integrity failure.\nThe three detection checks run together in one action (N-8) because this editor does not support fork/join.\nUnresolved: whether a confirmed false positive should close the investigation automatically or require manager approval."
+    },
+    "reviewed": {
+      "usecase": false,
+      "sequence": false,
+      "activity": false
+    },
+    "implementation": [
+      {
+        "id": "T-1",
+        "phase": "Authentication",
+        "name": "Implement login API with PBKDF2 password hashing and signed tokens (FR-01)",
+        "owner": "Nandan D",
+        "start": "2026-11-26",
+        "end": "2026-11-29",
+        "status": "Completed",
+        "notes": "Working; tested with 4 demo accounts"
+      },
+      {
+        "id": "T-2",
+        "phase": "Authentication",
+        "name": "Role-based navigation and API route guards for 4 roles (FR-01, NFR-03)",
+        "owner": "Amogha V Raikar",
+        "start": "2026-11-27",
+        "end": "2026-12-02",
+        "status": "Completed",
+        "notes": "403 for wrong role, redirect to login without token"
+      },
+      {
+        "id": "T-3",
+        "phase": "Dashboard",
+        "name": "React dashboard: KPI cards, severity chart, recent alerts",
+        "owner": "Amogha V Raikar",
+        "start": "2026-11-26",
+        "end": "2026-12-03",
+        "status": "Completed",
+        "notes": "Uses live SQLite aggregates"
+      },
+      {
+        "id": "T-4",
+        "phase": "Backend setup",
+        "name": "FastAPI project structure and SQLite schema (5 tables)",
+        "owner": "Nandan D",
+        "start": "2026-11-26",
+        "end": "2026-11-30",
+        "status": "Completed",
+        "notes": "users, log_files, security_events, evidence_vault, investigations"
+      },
+      {
+        "id": "T-5",
+        "phase": "Log Ingestion",
+        "name": "CSV/log upload with required-column validation and error messages (FR-02)",
+        "owner": "Nandan D",
+        "start": "2026-12-03",
+        "end": "2026-12-06",
+        "status": "Testing",
+        "notes": "Prototype done; run FR-02 acceptance test"
+      },
+      {
+        "id": "T-6",
+        "phase": "Log Ingestion",
+        "name": "Convert Loghub OpenSSH/Linux logs, normalise and bulk-store events",
+        "owner": "Kushal K Chavan",
+        "start": "2026-12-04",
+        "end": "2026-12-08",
+        "status": "Testing",
+        "notes": "423,082 real events loaded"
+      },
+      {
+        "id": "T-7",
+        "phase": "Log Ingestion",
+        "name": "Reject duplicate uploads using file SHA-256",
+        "owner": "Kushal K Chavan",
+        "start": "2026-12-08",
+        "end": "2026-12-10",
+        "status": "Testing",
+        "notes": "Returns 409 on re-upload"
+      },
+      {
+        "id": "T-8",
+        "phase": "Threat Detection",
+        "name": "Rule-based checks R-01 (5+ failures then success) and R-02 (brute-force campaign) (FR-03)",
+        "owner": "Nandan D",
+        "start": "2026-12-10",
+        "end": "2026-12-13",
+        "status": "Testing",
+        "notes": "R-01 fires on held-out sample (account curi)"
+      },
+      {
+        "id": "T-9",
+        "phase": "Threat Detection",
+        "name": "Train Isolation Forest on log features and replace the stand-in scorer (FR-03)",
+        "owner": "Pannaga H N",
+        "start": "2026-12-10",
+        "end": "2026-12-17",
+        "status": "To Do",
+        "notes": ""
+      },
+      {
+        "id": "T-10",
+        "phase": "Threat Detection",
+        "name": "Threat Detection page with filters, scores and detection reasons",
+        "owner": "Amogha V Raikar",
+        "start": "2026-12-12",
+        "end": "2026-12-17",
+        "status": "Testing",
+        "notes": ""
+      },
+      {
+        "id": "T-11",
+        "phase": "Forensics & Evidence",
+        "name": "Evidence vault: collect files and generate SHA-256 on intake (FR-05)",
+        "owner": "Kushal K Chavan",
+        "start": "2026-12-17",
+        "end": "2026-12-20",
+        "status": "Testing",
+        "notes": ""
+      },
+      {
+        "id": "T-12",
+        "phase": "Forensics & Evidence",
+        "name": "Integrity verification, tamper detection and verification log (FR-06)",
+        "owner": "Kushal K Chavan",
+        "start": "2026-12-19",
+        "end": "2026-12-24",
+        "status": "Testing",
+        "notes": "Tamper demo shows mismatch"
+      },
+      {
+        "id": "T-13",
+        "phase": "Investigation & Correlation",
+        "name": "NetworkX IP-user correlation graph (FR-04)",
+        "owner": "Pannaga H N",
+        "start": "2026-12-24",
+        "end": "2026-12-28",
+        "status": "To Do",
+        "notes": ""
+      },
+      {
+        "id": "T-14",
+        "phase": "Investigation & Correlation",
+        "name": "Chronological incident timeline view (FR-04)",
+        "owner": "Amogha V Raikar",
+        "start": "2026-12-24",
+        "end": "2026-12-31",
+        "status": "In Progress",
+        "notes": "SQL pivot version working"
+      },
+      {
+        "id": "T-15",
+        "phase": "AI Assistant",
+        "name": "Gemini RAG assistant over logs and evidence with citations (FR-08, Could)",
+        "owner": "Pannaga H N",
+        "start": "2026-12-24",
+        "end": "2026-12-31",
+        "status": "To Do",
+        "notes": "Retrieval stub exists"
+      },
+      {
+        "id": "T-16",
+        "phase": "Reports",
+        "name": "PDF investigation report: timeline, flagged events, recommendations (FR-07)",
+        "owner": "Kushal K Chavan",
+        "start": "2026-12-31",
+        "end": "2027-01-03",
+        "status": "Testing",
+        "notes": ""
+      },
+      {
+        "id": "T-17",
+        "phase": "Testing",
+        "name": "API tests with Pytest and Postman for all endpoints and roles",
+        "owner": "Nandan D",
+        "start": "2026-12-31",
+        "end": "2027-01-04",
+        "status": "To Do",
+        "notes": ""
+      },
+      {
+        "id": "T-18",
+        "phase": "Testing",
+        "name": "Performance test: 10,000-record log analysed within 30 s, 3 runs (NFR-01)",
+        "owner": "Nandan D",
+        "start": "2027-01-02",
+        "end": "2027-01-04",
+        "status": "To Do",
+        "notes": ""
+      },
+      {
+        "id": "T-19",
+        "phase": "Testing",
+        "name": "Measure accuracy, precision, recall, F1 and FPR on test datasets (NFR-02)",
+        "owner": "Pannaga H N",
+        "start": "2027-01-02",
+        "end": "2027-01-06",
+        "status": "To Do",
+        "notes": ""
+      },
+      {
+        "id": "T-20",
+        "phase": "Demo & Report",
+        "name": "Fix defects, prepare demo script and final project report",
+        "owner": "Nandan D",
+        "start": "2027-01-05",
+        "end": "2027-01-07",
+        "status": "To Do",
+        "notes": ""
+      }
+    ]
+  }
+}

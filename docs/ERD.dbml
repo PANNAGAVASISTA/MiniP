@@ -1,0 +1,96 @@
+// CyberGuard AI - SQLite schema (backend/app/models.py)
+// Paste into https://dbdiagram.io
+
+Project CyberGuard_AI {
+  database_type: 'SQLite'
+  Note: 'Evidence-Driven Autonomous Cybersecurity Investigation and Digital Forensics Framework'
+}
+
+Table users {
+  id integer [pk, increment]
+  username varchar(64) [unique, not null, note: 'indexed']
+  email varchar(120) [unique, not null]
+  password_hash varchar(200) [not null, note: 'PBKDF2-SHA256']
+  role varchar(20) [not null, note: 'admin | analyst | investigator | manager']
+}
+
+Table log_files {
+  id integer [pk, increment]
+  filename varchar(255) [not null]
+  source_type varchar(20) [not null, note: 'System | Network | User']
+  uploaded_by varchar(64) [not null, note: 'username of uploader (logical link)']
+  uploaded_at datetime [not null]
+  record_count integer [default: 0]
+  status varchar(20) [default: 'PARSED']
+  sha256 varchar(64) [null, note: 'SHA-256 of ingested file; blocks duplicate uploads']
+
+  Indexes {
+    sha256
+  }
+}
+
+Table security_events {
+  id integer [pk, increment]
+  log_file_id integer [not null, ref: > log_files.id]
+  timestamp datetime [not null]
+  source_ip varchar(45) [not null]
+  destination_ip varchar(45) [null]
+  username varchar(64) [not null]
+  event_type varchar(40) [not null]
+  status varchar(10) [not null, note: 'SUCCESS | FAILED']
+  is_anomalous boolean [default: false]
+  anomaly_score float [default: 0.0, note: '0.0 - 1.0']
+  detection_reason text [null, note: 'Rule R-01 / R-02 / IsolationForest reasons']
+  source_line integer [null, note: 'line number in the raw Loghub log (provenance)']
+
+  Indexes {
+    log_file_id
+    timestamp
+    source_ip
+    destination_ip
+    username
+    is_anomalous
+  }
+}
+
+Table evidence_vault {
+  id integer [pk, increment]
+  evidence_code varchar(32) [unique, not null, note: 'EVD-YYYY-NNNN']
+  filename varchar(255) [not null]
+  file_size integer [not null]
+  sha256_hash varchar(64) [not null]
+  collected_by varchar(64) [not null, note: 'username of collector (logical link)']
+  collected_at datetime [not null]
+  integrity_status varchar(10) [default: 'VERIFIED', note: 'VERIFIED | TAMPERED']
+  last_verified_at datetime [null]
+}
+
+Table investigations {
+  id integer [pk, increment]
+  title varchar(255) [not null]
+  severity varchar(10) [not null, note: 'Critical | High | Medium | Low']
+  status varchar(20) [not null, note: 'Open | In Progress | Under Review | Closed']
+  summary text [not null, note: 'cites log IDs (#n) and evidence codes (EVD-...)']
+  recommendations text [not null, note: 'newline-separated']
+  entity varchar(64) [null, note: 'pivot IP or username used for correlation']
+  created_at datetime [not null]
+}
+
+// Enforced foreign key (declared inline above):
+//   security_events.log_file_id > log_files.id  (cascade delete via ORM)
+
+// Logical links: matched by value, NOT enforced by the database
+Ref uploads: log_files.uploaded_by > users.username
+Ref collects: evidence_vault.collected_by > users.username
+Ref correlates_ip: investigations.entity <> security_events.source_ip
+Ref correlates_user: investigations.entity <> security_events.username
+
+TableGroup ingestion_and_detection {
+  log_files
+  security_events
+}
+
+TableGroup forensics {
+  evidence_vault
+  investigations
+}

@@ -1,0 +1,66 @@
+erDiagram
+    USERS {
+        INTEGER id PK
+        VARCHAR(64) username UK "indexed"
+        VARCHAR(120) email UK
+        VARCHAR(200) password_hash "PBKDF2-SHA256"
+        VARCHAR(20) role "admin | analyst | investigator | manager"
+    }
+
+    LOG_FILES {
+        INTEGER id PK
+        VARCHAR(255) filename
+        VARCHAR(20) source_type "System | Network | User"
+        VARCHAR(64) uploaded_by "-> users.username (logical)"
+        DATETIME uploaded_at
+        INTEGER record_count
+        VARCHAR(20) status "PARSED"
+        VARCHAR(64) sha256 "file integrity, indexed, nullable"
+    }
+
+    SECURITY_EVENTS {
+        INTEGER id PK
+        INTEGER log_file_id FK "-> log_files.id"
+        DATETIME timestamp "indexed"
+        VARCHAR(45) source_ip "indexed"
+        VARCHAR(45) destination_ip "indexed, nullable"
+        VARCHAR(64) username "indexed"
+        VARCHAR(40) event_type
+        VARCHAR(10) status "SUCCESS | FAILED"
+        BOOLEAN is_anomalous "indexed"
+        FLOAT anomaly_score "0.0 - 1.0"
+        TEXT detection_reason "nullable"
+        INTEGER source_line "raw log line no., nullable"
+    }
+
+    EVIDENCE_VAULT {
+        INTEGER id PK
+        VARCHAR(32) evidence_code UK "EVD-YYYY-NNNN"
+        VARCHAR(255) filename
+        INTEGER file_size
+        VARCHAR(64) sha256_hash
+        VARCHAR(64) collected_by "-> users.username (logical)"
+        DATETIME collected_at
+        VARCHAR(10) integrity_status "VERIFIED | TAMPERED"
+        DATETIME last_verified_at "nullable"
+    }
+
+    INVESTIGATIONS {
+        INTEGER id PK
+        VARCHAR(255) title
+        VARCHAR(10) severity "Critical | High | Medium | Low"
+        VARCHAR(20) status "Open | In Progress | Under Review | Closed"
+        TEXT summary "cites log IDs and evidence codes"
+        TEXT recommendations "newline-separated"
+        VARCHAR(64) entity "pivot IP or username, nullable"
+        DATETIME created_at
+    }
+
+    %% Physical foreign key (enforced)
+    LOG_FILES ||--o{ SECURITY_EVENTS : "contains"
+
+    %% Logical links (by value, not enforced FKs)
+    USERS ||..o{ LOG_FILES : "uploads"
+    USERS ||..o{ EVIDENCE_VAULT : "collects"
+    INVESTIGATIONS }o..o{ SECURITY_EVENTS : "correlates (entity = source_ip / username)"
+    INVESTIGATIONS }o..o{ EVIDENCE_VAULT : "cites (evidence_code in summary)"
